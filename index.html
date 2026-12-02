@@ -1,0 +1,65 @@
+<!DOCTYPE html> <!-- 宣告這是 HTML5 文件 -->
+<html lang="zh-Hant"> <!-- 網頁語言：繁體中文 -->
+<head> <!-- 標頭開始 -->
+  <meta charset="utf-8"> <!-- 使用 UTF-8 編碼，中文才不會變亂碼 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 手機也能正確縮放 -->
+  <title>島嶼小鎮多人數學測驗｜p5.js + three.js</title> <!-- 分頁標題 -->
+  <link rel="stylesheet" href="style.css"> <!-- 載入版面樣式 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script> <!-- p5.js：主迴圈、輸入與 2D 介面 -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script> <!-- three.js：3D 場景（含 CapsuleGeometry） -->
+  <script src="https://cfchen58.synology.me:3443/mp.js"></script> <!-- 老師全班共用伺服器提供的多人連線模組（不要修改） -->
+</head> <!-- 標頭結束 -->
+<body> <!-- 主體開始 -->
+
+  <!-- ===== 開場：設定角色 ===== -->
+  <div id="setup" class="panel"> <!-- 角色設定面板 -->
+    <h1>🏝️ 島嶼小鎮多人數學測驗</h1> <!-- 遊戲標題 -->
+    <p class="sub">走到橘色圓圈作答，六題全對就能登上排行榜！</p> <!-- 遊戲說明 -->
+    <label>玩家暱稱（最多 12 字）<input id="nick" maxlength="12" placeholder="例如：小明"></label> <!-- 暱稱輸入框 -->
+    <div class="row-title">選一個角色（其他同學看到的樣子）</div> <!-- 角色預設標題 -->
+    <div id="looks" class="looks"></div> <!-- 六個角色預設按鈕（由程式產生） -->
+    <div class="grid2"> <!-- 顏色設定兩欄 -->
+      <label>上衣顏色<input type="color" id="shirt" value="#e8743b"></label> <!-- 上衣顏色 -->
+      <label>頭髮顏色<input type="color" id="hair" value="#3b2a20"></label> <!-- 頭髮顏色 -->
+    </div> <!-- 顏色設定結束 -->
+    <div class="checks"> <!-- 配件勾選 -->
+      <label><input type="checkbox" id="hat"> 🧢 戴帽子</label> <!-- 是否戴帽子 -->
+      <label><input type="checkbox" id="bag"> 🎒 背背包</label> <!-- 是否背背包 -->
+      <label><input type="checkbox" id="pet"> 🐶 帶寵物</label> <!-- 是否帶寵物 -->
+    </div> <!-- 配件勾選結束 -->
+    <button id="joinBtn" class="big">加入遊戲</button> <!-- 加入遊戲按鈕 -->
+    <div id="netState" class="net">連線中…</div> <!-- 顯示伺服器連線狀態 -->
+  </div> <!-- 角色設定面板結束 -->
+
+  <!-- ===== 數學題目 ===== -->
+  <div id="quiz" class="panel hidden"> <!-- 題目面板（預設隱藏） -->
+    <div id="quizTitle" class="quiz-title"></div> <!-- 題目地點名稱 -->
+    <div id="quizQ" class="quiz-q"></div> <!-- 題目內容 -->
+    <div id="quizOpts" class="quiz-opts"></div> <!-- 四個選項 -->
+  </div> <!-- 題目面板結束 -->
+
+  <!-- ===== 排行榜 ===== -->
+  <div id="rank" class="panel side hidden"> <!-- 右上角排行榜 -->
+    <div class="side-title">🏆 排行榜 <span id="online"></span></div> <!-- 排行榜標題與線上人數 -->
+    <ol id="rankList"></ol> <!-- 排行榜名單 -->
+  </div> <!-- 排行榜結束 -->
+
+  <!-- ===== 聊天室 ===== -->
+  <div id="chat" class="panel chat hidden"> <!-- 左下角聊天室 -->
+    <div class="side-title">💬 聊天室 <small>（Enter 打字／送出，Esc 離開）</small></div> <!-- 聊天室標題 -->
+    <div id="chatLog" class="chat-log"></div> <!-- 聊天紀錄 -->
+    <input id="chatInput" maxlength="80" placeholder="按 Enter 開始打字…"> <!-- 聊天輸入框 -->
+  </div> <!-- 聊天室結束 -->
+
+  <!-- ===== 右下角工具列 ===== -->
+  <div id="tools" class="tools hidden"> <!-- 工具列 -->
+    <button id="dressBtn">👕 換裝</button> <!-- 重新打開角色設定 -->
+    <button id="nightBtn">🌙 夜晚</button> <!-- 切換白天／夜晚 -->
+  </div> <!-- 工具列結束 -->
+
+  <div id="toast" class="toast"></div> <!-- 畫面上方的提示訊息 -->
+
+  <script src="scene.js"></script> <!-- 3D 場景：平台、橋、樹、角色、路人 -->
+  <script src="sketch.js"></script> <!-- p5.js 主迴圈：操作、題目、多人連線、介面 -->
+</body> <!-- 主體結束 -->
+</html> <!-- 文件結束 -->
